@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok OAuth Callback Bridge | AI-Developer</title>
+    <meta
+      name="description"
+      content="Client-side HTTPS OAuth2 callback bridge forwarding TikTok authorization codes to the local AI-Developer desktop listener."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="AI-Developer Home">
+          <img class="brand-mark" src="./assets/app-icon.svg" alt="" width="36" height="36" />
+          <span>AI-Developer</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html">Terms</a>
+          <a class="nav-link" href="./privacy.html">Privacy</a>
+          <a class="nav-link" href="./callback.html" aria-current="page">OAuth Bridge</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-sm"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark mode
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-sm menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" data-open="false">
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html">Terms of Service</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+          <a class="nav-link" href="./callback.html" aria-current="page">OAuth Bridge</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="doc-main">
+      <div class="container">
+        <article class="doc-article">
+          <h1>TikTok OAuth 2.0 Callback Bridge</h1>
+          <p class="doc-meta">
+            Local Desktop Listener Target: <code>http://127.0.0.1:43821/tiktok/callback</code>
+          </p>
+
+          <div id="callback-banner" class="status-banner" role="status" aria-live="polite">
+            Checking authorization parameters in the URL...
+          </div>
+
+          <p id="callback-detail">
+            This page forwards TikTok OAuth2 authorization parameters strictly inside your browser
+            to your running AI-Developer desktop application.
+          </p>
+
+          <div id="callback-code-wrap" class="code-box" hidden></div>
+
+          <div class="callback-actions">
+            <a id="forward-btn" class="btn btn-primary" href="http://127.0.0.1:43821/tiktok/callback" hidden>
+              Forward to AI-Developer Desktop
+            </a>
+            <button id="copy-code-btn" type="button" class="btn" hidden>
+              Copy Authorization Code
+            </button>
+            <button id="copy-url-btn" type="button" class="btn" hidden>
+              Copy Local Callback URL
+            </button>
+            <a class="btn" href="./index.html">Back to Portal Overview</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>AI-Developer</strong>
+          <p class="footer-note">
+            Maintained by opalloffc (<a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>).
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./callback.html">OAuth Callback Bridge</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+      (function () {
+        var LOCAL_TARGET = 'http://127.0.0.1:43821/tiktok/callback';
+        var params = new URLSearchParams(window.location.search);
+        var code = params.get('code');
+        var state = params.get('state');
+        var error = params.get('error');
+        var errorDesc = params.get('error_description');
+
+        var banner = document.getElementById('callback-banner');
+        var detail = document.getElementById('callback-detail');
+        var codeWrap = document.getElementById('callback-code-wrap');
+        var forwardBtn = document.getElementById('forward-btn');
+        var copyCodeBtn = document.getElementById('copy-code-btn');
+        var copyUrlBtn = document.getElementById('copy-url-btn');
+
+        function copyValue(val, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              detail.textContent = label + ' copied to clipboard.';
+            }).catch(function () {
+              detail.textContent = 'Copy failed. Please copy the value from the box above.';
+            });
+          }
+        }
+
+        if (error) {
+          banner.className = 'status-banner is-error';
+          banner.textContent = 'TikTok authorization returned an error: ' + (errorDesc || error);
+          detail.textContent =
+            'Return to AI-Developer Settings -> Social Media, verify your Client Key and Redirect URI, and start Login TikTok (OAuth2) again.';
+          return;
+        }
+
+        if (code && state) {
+          var targetUrl = new URL(LOCAL_TARGET);
+          targetUrl.searchParams.set('code', code);
+          targetUrl.searchParams.set('state', state);
+          var scopes = params.get('scopes');
+          if (scopes) targetUrl.searchParams.set('scopes', scopes);
+          var fullTarget = targetUrl.toString();
+
+          banner.className = 'status-banner is-ok';
+          banner.textContent = 'Authorization code received. Forwarding to AI-Developer Desktop...';
+          detail.textContent =
+            'If your browser does not redirect automatically within 2 seconds, click Forward to AI-Developer Desktop below while the app is waiting on port 43821.';
+
+          codeWrap.hidden = false;
+          codeWrap.textContent = 'code=' + code.slice(0, 12) + '... | state=' + state;
+
+          forwardBtn.hidden = false;
+          forwardBtn.href = fullTarget;
+
+          copyCodeBtn.hidden = false;
+          copyCodeBtn.addEventListener('click', function () {
+            copyValue(code, 'Authorization code');
+          });
+
+          copyUrlBtn.hidden = false;
+          copyUrlBtn.addEventListener('click', function () {
+            copyValue(fullTarget, 'Local callback URL');
+          });
+
+          window.setTimeout(function () {
+            window.location.replace(fullTarget);
+          }, 1200);
+          return;
+        }
+
+        banner.className = 'status-banner';
+        banner.textContent = 'Bridge standby: no OAuth authorization code in URL.';
+        detail.textContent =
+          'Set this HTTPS URL as your Redirect URI in TikTok Developer Portal (Web Login Kit) and in AI-Developer Settings if you prefer an HTTPS redirect over direct localhost loopback.';
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy | AI-Developer TikTok Integration</title>
+    <meta
+      name="description"
+      content="Privacy Policy explaining how AI-Developer handles TikTok Open API v2 OAuth tokens, profile data, video statistics, and local DPAPI storage."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="AI-Developer Home">
+          <img class="brand-mark" src="./assets/app-icon.svg" alt="" width="36" height="36" />
+          <span>AI-Developer</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html">Terms</a>
+          <a class="nav-link" href="./privacy.html" aria-current="page">Privacy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-sm"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark mode
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-sm menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" data-open="false">
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html">Terms of Service</a>
+          <a class="nav-link" href="./privacy.html" aria-current="page">Privacy Policy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="doc-main">
+      <div class="container">
+        <article class="doc-article">
+          <h1>Privacy Policy</h1>
+          <p class="doc-meta">
+            Effective Date: December 3, 2026 | Application: AI-Developer | Contact:
+            <a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>
+          </p>
+
+          <h2>1. Data We Access Through TikTok Open API v2</h2>
+          <p>
+            When you authorize AI-Developer via TikTok Login Kit, the application only requests the
+            scopes required for the features you initiate:
+          </p>
+          <ul>
+            <li><code>user.info.basic</code> and <code>user.info.stats</code>: Display name, follower count, total likes, and published video count.</li>
+            <li><code>video.list</code>: Video identifiers, titles, share URLs, creation timestamps, and engagement metrics (views, likes, comments, shares).</li>
+            <li><code>video.upload</code> and <code>video.publish</code>: Uploading MP4 or MOV files chosen by you to your TikTok Draft Inbox or Direct Publish queue.</li>
+          </ul>
+
+          <h2>2. How Data and Tokens Are Stored</h2>
+          <p>
+            AI-Developer does not operate a remote server or cloud database to collect TikTok user
+            data. OAuth access tokens, refresh tokens, and client secrets are stored strictly on
+            your local machine inside your user profile directory, encrypted with the operating
+            system's hardware-backed data protection API (Windows DPAPI via Electron safeStorage).
+          </p>
+
+          <h2>3. Companion Website and OAuth Callback Bridge</h2>
+          <p>
+            This static companion website hosts documentation, legal policies, and an optional
+            client-side OAuth Callback Bridge (<code>callback.html</code>). When TikTok redirects
+            an authorization code to the bridge page, JavaScript running strictly in your browser
+            forwards the query parameters to your local desktop listener at
+            <code>http://127.0.0.1:43821/tiktok/callback</code>. No authorization code or token is
+            transmitted to or logged by any external analytics service.
+          </p>
+
+          <h2>4. Data Sharing and Selling</h2>
+          <p>
+            We do not sell, rent, trade, or share your TikTok profile data, video metrics, or OAuth
+            credentials with advertisers or third-party data brokers. Network requests are sent
+            exclusively between your desktop application and TikTok's official API endpoints
+            (<code>open.tiktokapis.com</code> and <code>www.tiktok.com</code>).
+          </p>
+
+          <h2>5. Data Retention and Deletion</h2>
+          <p>
+            You retain full control over your local data. You can delete stored TikTok tokens at any
+            time from AI-Developer Settings (by saving an empty token value) or by removing the
+            application's local configuration directory. You may also revoke access from your TikTok
+            account settings under Security and Permissions.
+          </p>
+
+          <h2>6. Contact</h2>
+          <p>
+            For privacy inquiries or deletion assistance, contact
+            <a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>AI-Developer</strong>
+          <p class="footer-note">
+            Maintained by opalloffc (<a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>).
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./callback.html">OAuth Callback Bridge</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

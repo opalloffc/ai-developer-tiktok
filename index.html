@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Developer: TikTok Open API v2 Companion &amp; Legal Portal</title>
+    <meta
+      name="description"
+      content="Official companion website, Terms of Service, Privacy Policy, and OAuth2 HTTPS Callback Bridge for AI-Developer TikTok Open API v2 desktop integration."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="AI-Developer Home">
+          <img
+            class="brand-mark"
+            src="./assets/app-icon.svg"
+            alt=""
+            width="36"
+            height="36"
+            fetchpriority="high"
+          />
+          <span>AI-Developer</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html" aria-current="page">Overview</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#scopes">API Scopes</a>
+          <a class="nav-link" href="#portal-setup">Portal Setup</a>
+          <a class="nav-link" href="./terms.html">Terms</a>
+          <a class="nav-link" href="./privacy.html">Privacy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-sm"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark mode
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-sm menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" data-open="false">
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+          <a class="nav-link" href="./index.html" aria-current="page">Overview</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#scopes">API Scopes</a>
+          <a class="nav-link" href="#portal-setup">Portal Setup</a>
+          <a class="nav-link" href="./terms.html">Terms of Service</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">TikTok Open API v2 Companion</p>
+            <h1>Creator Ops &amp; Desktop Publishing for AI-Developer</h1>
+            <p class="hero-lead">
+              AI-Developer is a Windows desktop workspace that connects directly to TikTok Open API v2
+              using OAuth 2.0 with PKCE. Creators authorize their own account to inspect profile
+              statistics, sync recent video metrics, and upload MP4 or MOV drafts to their TikTok
+              Creator Inbox or Direct Publish queue.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#portal-setup">Configure TikTok Portal URLs</a>
+              <a class="btn" href="./callback.html">Inspect OAuth Callback Bridge</a>
+            </div>
+          </div>
+
+          <aside class="portal-panel" aria-labelledby="portal-panel-title">
+            <div class="panel-header">
+              <div>
+                <h2 id="portal-panel-title" class="panel-title">TikTok Developer Portal URLs</h2>
+                <p class="panel-subtitle">
+                  Copy these live URLs directly into your app configuration on developers.tiktok.com.
+                </p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="portal-base-url">Hosted Site Base URL</label>
+              <input
+                id="portal-base-url"
+                class="input-text"
+                type="url"
+                value="https://opalloffc.github.io/ai-developer-tiktok"
+              />
+            </div>
+
+            <div class="url-rows">
+              <div class="url-row">
+                <div class="url-meta">
+                  <span class="url-name">Website URL</span>
+                  <span class="url-value" data-url-target="website">https://opalloffc.github.io/ai-developer-tiktok/</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-target="website">Copy</button>
+              </div>
+
+              <div class="url-row">
+                <div class="url-meta">
+                  <span class="url-name">Terms of Service URL</span>
+                  <span class="url-value" data-url-target="terms">https://opalloffc.github.io/ai-developer-tiktok/terms.html</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-target="terms">Copy</button>
+              </div>
+
+              <div class="url-row">
+                <div class="url-meta">
+                  <span class="url-name">Privacy Policy URL</span>
+                  <span class="url-value" data-url-target="privacy">https://opalloffc.github.io/ai-developer-tiktok/privacy.html</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-target="privacy">Copy</button>
+              </div>
+
+              <div class="url-row">
+                <div class="url-meta">
+                  <span class="url-name">Desktop Loopback Redirect URI</span>
+                  <span class="url-value" data-url-target="desktopRedirect">http://127.0.0.1:43821/tiktok/callback</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-target="desktopRedirect">Copy</button>
+              </div>
+
+              <div class="url-row">
+                <div class="url-meta">
+                  <span class="url-name">HTTPS Web Redirect Bridge</span>
+                  <span class="url-value" data-url-target="webRedirect">https://opalloffc.github.io/ai-developer-tiktok/callback.html</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-target="webRedirect">Copy</button>
+              </div>
+            </div>
+
+            <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>How AI-Developer integrates with TikTok</h2>
+            <p>
+              All TikTok API requests run directly from the creator's desktop application after
+              explicit OAuth 2.0 authorization. No central backend stores creator tokens.
+            </p>
+          </div>
+
+          <div class="feature-split">
+            <article class="flagship-block">
+              <span class="step-num">01 / LOCAL-FIRST SECURITY</span>
+              <h3>OAuth 2.0 PKCE + Windows DPAPI Vault</h3>
+              <p>
+                Authorization uses SHA-256 PKCE challenges and random state tokens. Access and
+                refresh tokens are encrypted locally via Windows DPAPI (Electron safeStorage) inside
+                the user's private AppData directory and are automatically refreshed when expired.
+              </p>
+            </article>
+
+            <div class="flow-list">
+              <article class="flow-item">
+                <span class="step-num">02 / ANALYTICS SYNC</span>
+                <h3>Creator Profile &amp; Video Performance</h3>
+                <p>
+                  Fetches authorized creator profile counters (display name, follower count, likes,
+                  video count) and recent published video metrics (views, likes, comments, shares)
+                  directly inside the Social Room panel.
+                </p>
+              </article>
+
+              <article class="flow-item">
+                <span class="step-num">03 / CONTENT POSTING API</span>
+                <h3>Chunked FILE_UPLOAD for Draft Inbox &amp; Direct Post</h3>
+                <p>
+                  Initializes TikTok Content Posting API uploads in single-chunk or 10 MB
+                  multi-chunk mode with strict Content-Range headers, supporting both Creator Inbox
+                  drafts and Direct Publish privacy levels.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scopes" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Requested TikTok Open API v2 Scopes</h2>
+            <p>
+              Each permission requested during Login Kit authorization maps directly to a visible
+              desktop action triggered by the creator.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Scope</th>
+                  <th scope="col">TikTok Endpoint</th>
+                  <th scope="col">Purpose in AI-Developer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>user.info.basic</code></td>
+                  <td><code>GET /v2/user/info/</code></td>
+                  <td>Displays the connected creator's TikTok display name in Settings and Social Room.</td>
+                </tr>
+                <tr>
+                  <td><code>user.info.stats</code></td>
+                  <td><code>GET /v2/user/info/</code></td>
+                  <td>Reads follower, likes, and published video totals when the user clicks Check Profile.</td>
+                </tr>
+                <tr>
+                  <td><code>video.list</code></td>
+                  <td><code>POST /v2/video/list/</code></td>
+                  <td>Lists the creator's latest videos with view, like, comment, and share counts.</td>
+                </tr>
+                <tr>
+                  <td><code>video.upload</code></td>
+                  <td><code>POST /v2/post/publish/inbox/video/init/</code></td>
+                  <td>Uploads a selected local MP4 or MOV file to the creator's TikTok Draft Inbox.</td>
+                </tr>
+                <tr>
+                  <td><code>video.publish</code></td>
+                  <td><code>POST /v2/post/publish/video/init/</code></td>
+                  <td>Publishes a selected local video with user-chosen caption and privacy level.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="portal-setup" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>TikTok Developer Portal Submission Checklist</h2>
+            <p>
+              Track your setup steps before submitting your app for review on developers.tiktok.com.
+              Progress is saved locally in your browser.
+            </p>
+          </div>
+
+          <div class="setup-grid">
+            <ul class="checklist">
+              <li class="checklist-item">
+                <input id="chk-website" type="checkbox" data-check-id="website" />
+                <label for="chk-website">
+                  Set <strong>Official Website URL</strong>, <strong>Terms of Service URL</strong>,
+                  and <strong>Privacy Policy URL</strong> using the hosted links above.
+                </label>
+              </li>
+              <li class="checklist-item">
+                <input id="chk-icon" type="checkbox" data-check-id="icon" />
+                <label for="chk-icon">
+                  Upload the 1024x1024 PNG App Icon from the asset card on the right.
+                </label>
+              </li>
+              <li class="checklist-item">
+                <input id="chk-products" type="checkbox" data-check-id="products" />
+                <label for="chk-products">
+                  Enable <strong>Login Kit</strong> and <strong>Content Posting API</strong>, plus
+                  scopes <code>user.info.basic</code>, <code>user.info.stats</code>,
+                  <code>video.list</code>, <code>video.upload</code>, and <code>video.publish</code>.
+                </label>
+              </li>
+              <li class="checklist-item">
+                <input id="chk-redirect" type="checkbox" data-check-id="redirect" />
+                <label for="chk-redirect">
+                  Register Redirect URI: use <code>http://127.0.0.1:43821/tiktok/callback</code> for
+                  Desktop platform, or <code>.../callback.html</code> for Web platform.
+                </label>
+              </li>
+              <li class="checklist-item">
+                <input id="chk-verify" type="checkbox" data-check-id="verify" />
+                <label for="chk-verify">
+                  If TikTok asks for URL Prefix or Domain Verification, commit the downloaded
+                  <code>tiktok-developers-site-verification=....txt</code> file to the repository root.
+                </label>
+              </li>
+              <li class="checklist-item">
+                <input id="chk-keys" type="checkbox" data-check-id="keys" />
+                <label for="chk-keys">
+                  Paste your <strong>Client Key</strong>, <strong>Client Secret</strong>, and
+                  matching <strong>Redirect URI</strong> into AI-Developer Settings under Social Media.
+                </label>
+              </li>
+            </ul>
+
+            <aside class="asset-card" aria-labelledby="asset-card-title">
+              <h3 id="asset-card-title" class="panel-title">App Icon for TikTok Portal</h3>
+              <p class="panel-subtitle">
+                1024x1024 PNG ready for TikTok Developer Portal app registration.
+              </p>
+              <div class="asset-preview">
+                <img
+                  src="./assets/app-icon-1024.png"
+                  alt="AI-Developer 1024x1024 application icon"
+                  width="88"
+                  height="88"
+                />
+                <div>
+                  <strong>app-icon-1024.png</strong>
+                  <p class="panel-subtitle">Dimensions: 1024 x 1024 px</p>
+                </div>
+              </div>
+              <a
+                class="btn btn-primary"
+                href="./assets/app-icon-1024.png"
+                download="ai-developer-app-icon-1024.png"
+              >
+                Download 1024x1024 Icon
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>AI-Developer</strong>
+          <p class="footer-note">
+            Maintained by opalloffc (<a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>).
+            Companion documentation and OAuth callback bridge for the AI-Developer desktop application.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./callback.html">OAuth Callback Bridge</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

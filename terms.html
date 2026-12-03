@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service | AI-Developer TikTok Integration</title>
+    <meta
+      name="description"
+      content="Terms of Service for AI-Developer desktop application and its TikTok Open API v2 creator integration."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="AI-Developer Home">
+          <img class="brand-mark" src="./assets/app-icon.svg" alt="" width="36" height="36" />
+          <span>AI-Developer</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html" aria-current="page">Terms</a>
+          <a class="nav-link" href="./privacy.html">Privacy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-sm"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark mode
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-sm menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" data-open="false">
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./terms.html" aria-current="page">Terms of Service</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+          <a class="nav-link" href="./callback.html">OAuth Bridge</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="doc-main">
+      <div class="container">
+        <article class="doc-article">
+          <h1>Terms of Service</h1>
+          <p class="doc-meta">
+            Effective Date: December 3, 2026 | Application: AI-Developer | Contact:
+            <a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>
+          </p>
+
+          <h2>1. Acceptance of Terms</h2>
+          <p>
+            By connecting your TikTok account or using the TikTok integration features inside the
+            AI-Developer desktop application and its companion web portal, you agree to these Terms
+            of Service as well as TikTok's own Terms of Service and Community Guidelines.
+          </p>
+
+          <h2>2. Description of the Service</h2>
+          <p>
+            AI-Developer provides desktop tools for creators and developers to view authorized
+            TikTok profile statistics, inspect recent video metrics, and upload video files to
+            their TikTok Creator Inbox or Direct Publish workflow via the official TikTok Open API
+            v2.
+          </p>
+
+          <h2>3. User Authorization and Responsibilities</h2>
+          <ul>
+            <li>You may only connect TikTok accounts that you own or are explicitly authorized to manage.</li>
+            <li>You are solely responsible for all videos, captions, hashtags, privacy settings, and metadata uploaded through AI-Developer.</li>
+            <li>You must not use AI-Developer to upload spam, infringing material, or content that violates TikTok Community Guidelines or applicable law.</li>
+            <li>You are responsible for safeguarding your own TikTok Developer credentials (Client Key and Client Secret) configured on your local workstation.</li>
+          </ul>
+
+          <h2>4. Local Execution and Third-Party Platform Dependency</h2>
+          <p>
+            AI-Developer executes TikTok API requests directly from your local desktop device.
+            Availability, rate limits, upload quotas, and approval of Content Posting API scopes are
+            governed by TikTok Inc. and may change at TikTok's discretion.
+          </p>
+
+          <h2>5. Revocation and Termination</h2>
+          <p>
+            You may stop using the integration at any time by removing your TikTok credentials from
+            AI-Developer Settings and revoking app permissions in your TikTok account security
+            settings.
+          </p>
+
+          <h2>6. Disclaimer of Warranties and Limitation of Liability</h2>
+          <p>
+            AI-Developer is provided on an "as is" and "as available" basis without warranties of
+            any kind. To the maximum extent permitted by law, the maintainer is not liable for
+            indirect or consequential damages, account restrictions imposed by third-party
+            platforms, or upload interruptions caused by network or API outages.
+          </p>
+
+          <h2>7. Contact</h2>
+          <p>
+            Questions regarding these Terms of Service can be sent to
+            <a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>AI-Developer</strong>
+          <p class="footer-note">
+            Maintained by opalloffc (<a href="mailto:naufalakbr12@gmail.com">naufalakbr12@gmail.com</a>).
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./callback.html">OAuth Callback Bridge</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

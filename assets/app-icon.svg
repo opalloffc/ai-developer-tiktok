@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="AI-Developer App Icon">
+  <rect width="1024" height="1024" rx="220" fill="#121417" />
+  <rect x="68" y="68" width="888" height="888" rx="176" fill="none" stroke="#2C323E" stroke-width="8" />
+  <path d="M292 732L448 292H546L702 732H606L572 628H422L388 732H292ZM446 552H548L497 394L446 552Z" fill="#F7F6F2" />
+  <circle cx="728" cy="316" r="64" fill="#D92D4B" />
+  <path d="M708 290L760 316L708 342V290Z" fill="#FFFFFF" />
+</svg>
